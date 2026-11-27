@@ -436,7 +436,7 @@ main {
     .topbar { position: static; }
     .topbar-brand, .topbar-title { display: none; }
     #view-site-btn { display: none; }
-    #conn-chip { font-size: 11px; padding: 4px 9px; }
+    #conn-chip { display: none; }
     .stat-value { font-size: 18px; }
     .sidenav {
         width: auto;
