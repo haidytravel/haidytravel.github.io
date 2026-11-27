@@ -594,10 +594,7 @@
 
         // statusActive switch mirrors status field
         var statusSwitch = $('#editor-modal input[data-path="statusActive"]');
-        if (statusSwitch) {
-            statusSwitch.checked = t.status !== 'paused';
-            statusSwitch.setAttribute('data-path', 'statusActive');
-        }
+        if (statusSwitch) statusSwitch.checked = t.status !== 'paused';
     }
 
     function saveEditor() {
@@ -751,12 +748,15 @@
         var isEditor = !!state.editing && !!$('#editor-modal');
         var target = isEditor ? state.editing : state.site;
         if (!target) return;
+        if (path === 'statusActive') {
+            if (isEditor) state.editing.status = el.checked ? 'active' : 'paused';
+            return;
+        }
         var val;
         if (el.type === 'checkbox') val = el.checked;
         else if (el.type === 'number') val = el.value === '' ? '' : Number(el.value);
         else if (el.type === 'datetime-local') val = localToIso(el.value);
         else val = el.value;
-        if (path === 'statusActive') return;
         setPath(target, path, val);
         if (isEditor) return; // editor changes commit on save
         markDirty();
