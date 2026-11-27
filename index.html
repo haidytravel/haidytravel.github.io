@@ -13,438 +13,66 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root {
-    --ink: #4d3533;
-    --ink-2: #8a716e;
-    --page: #fdfcfb;
-    --raised: #f6f2ef;
-    --hairline: rgb(77 53 51 / 0.1);
-    --teal: #73a89a;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-    margin: 0;
-    background: var(--page);
-    color: var(--ink);
-    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-}
-.wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 40px; }
+<link rel="stylesheet" href="assets/site.css">
 
-@keyframes ht-fade-up {
-    from { opacity: 0; transform: translateY(16px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-.ht-anim { animation: ht-fade-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
-
-/* Scroll reveal */
-.ht-reveal { transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
-.ht-reveal.ht-reveal-arm { opacity: 0; transform: translateY(26px); }
-.ht-reveal.ht-reveal-in { opacity: 1; transform: translateY(0); }
-
-/* 3D tactile CTA */
-.ht-btn3d {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: linear-gradient(180deg, #5f4643 0%, #4d3533 55%, #402c2a 100%);
-    color: #fdfcfb;
-    font-weight: 700;
-    font-size: 16px;
-    text-decoration: none;
-    border-radius: 999px;
-    padding: 13px 28px;
-    min-height: 48px;
-    box-shadow: 0 5px 0 #2b1d1b, 0 14px 26px rgba(43, 29, 27, 0.32);
-    transform: translateY(0);
-    transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
-    will-change: transform;
-}
-.ht-btn3d:hover { transform: translateY(-2px); box-shadow: 0 7px 0 #2b1d1b, 0 18px 30px rgba(43, 29, 27, 0.38); filter: brightness(1.05); }
-.ht-btn3d:active { transform: translateY(3px); box-shadow: 0 1px 0 #2b1d1b, 0 5px 12px rgba(43, 29, 27, 0.28); }
-.ht-btn3d-sm { font-size: 15px; padding: 11px 22px; min-height: 44px; }
-
-/* Hero */
-.ht-hero {
-    border-radius: 24px;
-    background-image: linear-gradient(180deg, rgba(15,23,42,0.25) 0%, rgba(15,23,42,0.72) 100%), url('photos/ps-gull.jpg');
-    background-size: cover;
-    background-position: center 40%;
-    padding: 56px 24px 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 14px;
-    color: #fff;
-}
-.ht-brand {
-    font-size: 13px;
-    letter-spacing: 0.45em;
-    font-weight: 600;
-    color: rgba(255,255,255,0.92);
-    border: 1px solid rgba(255,255,255,0.45);
-    border-radius: 999px;
-    padding: 7px 16px 7px 20px;
-    backdrop-filter: blur(4px);
-    background: rgba(255,255,255,0.12);
-}
-.ht-hero-title { margin: 4px 0 0; font-size: 30px; line-height: 1.35; font-weight: 800; max-width: 22ch; text-shadow: 0 2px 18px rgba(0,0,0,0.45); }
-.ht-hero-sub { margin: 0; font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.92); max-width: 44ch; text-shadow: 0 1px 10px rgba(0,0,0,0.4); }
-.ht-hero-cta { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
-.ht-ghost-link {
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    border-bottom: 1px solid rgba(255,255,255,0.6);
-    padding-bottom: 2px;
-    transition: opacity 0.2s ease;
-    min-height: 44px;
-    display: inline-flex;
-    align-items: center;
-}
-.ht-ghost-link:hover { opacity: 0.8; }
-
-/* Countdown */
-.ht-countdown { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 20px 0 4px; }
-.ht-count-label { color: var(--ink-2); font-size: 14px; margin-inline-end: 4px; }
-.ht-count-chip { background: var(--ink); color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; }
-
-/* Stats */
-.ht-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 8px; }
-.ht-stat {
-    text-align: center;
-    padding: 16px 8px;
-    border: 1px solid var(--hairline);
-    border-radius: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.ht-stat:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(37,31,33,0.08); }
-.ht-stat-num { font-weight: 700; font-size: 15px; }
-.ht-stat-label { font-size: 12px; color: var(--ink-2); line-height: 1.6; }
-
-/* Sections */
-.ht-group { margin-top: 36px; }
-.ht-group-label { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 12px; }
-.ht-group-heading { font-size: 22px; font-weight: 800; color: var(--ink); margin: 0 0 14px; }
-
-/* Trip cards */
-.ht-trip-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-.ht-trip-card {
-    border: 1px solid var(--hairline);
-    border-radius: 24px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    background: #fff;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.ht-trip-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(37,31,33,0.1); }
-.ht-trip-photo-wrap { position: relative; }
-.ht-trip-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.ht-trip-badge {
-    position: absolute;
-    top: 12px;
-    inset-inline-start: 12px;
-    background: rgba(37,31,33,0.82);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    border-radius: 999px;
-    padding: 5px 12px;
-    backdrop-filter: blur(3px);
-}
-.ht-trip-body { padding: 18px 18px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.ht-trip-name { font-size: 19px; font-weight: 800; }
-.ht-trip-meta { font-size: 13px; color: var(--ink-2); line-height: 1.7; }
-.ht-trip-price { font-size: 17px; font-weight: 700; color: var(--teal); }
-
-/* Photo strip */
-.ht-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
-.ht-strip img { flex: 0 0 78%; width: 78%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; scroll-snap-align: start; }
-
-/* Text */
-.ht-text { font-size: 15px; line-height: 1.9; color: var(--ink); }
-.ht-caption { font-size: 13px; color: var(--ink-2); margin-top: 10px; line-height: 1.8; }
-
-/* Numbered list */
-.ht-numlist { list-style: none; margin: 0; padding: 0; counter-reset: item; }
-.ht-numlist li {
-    counter-increment: item;
-    padding: 12px 4px;
-    border-bottom: 1px solid var(--hairline);
-    font-size: 15px;
-    display: flex;
-    gap: 12px;
-    align-items: baseline;
-}
-.ht-numlist li:last-child { border-bottom: none; }
-.ht-numlist li::before { content: counter(item) "."; font-weight: 700; color: var(--ink-2); min-width: 22px; }
-
-/* Table */
-.ht-table-wrap { overflow-x: auto; border: 1px solid var(--hairline); border-radius: 16px; }
-.ht-table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
-.ht-table th, .ht-table td { padding: 12px 14px; text-align: right; border-bottom: 1px solid var(--hairline); white-space: nowrap; }
-.ht-table th { background: var(--raised); font-weight: 700; }
-.ht-table tr:last-child td { border-bottom: none; }
-.ht-table td:first-child { font-weight: 600; }
-
-/* Callout */
-.ht-callout {
-    border: 1px solid var(--hairline);
-    border-radius: 16px;
-    background: var(--raised);
-    padding: 14px 16px;
-    margin-top: 14px;
-    font-size: 14px;
-    line-height: 1.8;
-}
-.ht-callout-title { font-weight: 700; display: block; margin-bottom: 2px; }
-
-/* Facts */
-.ht-facts { display: flex; flex-direction: column; }
-.ht-fact { display: flex; flex-direction: column; gap: 2px; padding: 12px 4px; border-bottom: 1px solid var(--hairline); }
-.ht-fact:last-child { border-bottom: none; }
-.ht-fact-label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
-.ht-fact-value { font-size: 15px; }
-
-/* Bullets */
-.ht-bullets { margin: 0; padding: 0 20px 0 0; font-size: 15px; }
-.ht-bullets li { padding: 4px 0; }
-
-/* Reviews */
-.ht-reviews { display: grid; grid-template-columns: 1fr; gap: 14px; }
-.ht-review { border: 1px solid var(--hairline); border-radius: 16px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; background: #fff; }
-.ht-review-quote { font-size: 14px; line-height: 1.9; }
-.ht-review-name { font-size: 12px; font-weight: 600; color: var(--ink-2); }
-
-/* FAQ rows */
-.ht-rows { display: flex; flex-direction: column; }
-.ht-row { padding: 12px 4px; border-bottom: 1px solid var(--hairline); }
-.ht-row:last-child { border-bottom: none; }
-.ht-row-q { font-size: 15px; font-weight: 700; display: block; }
-.ht-row-a { font-size: 14px; color: var(--ink-2); line-height: 1.8; display: block; margin-top: 2px; }
-
-/* Final */
-.ht-final {
-    margin-top: 36px;
-    border-radius: 24px;
-    background: var(--raised);
-    padding: 32px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
-}
-.ht-final-title { font-size: 22px; font-weight: 800; }
-.ht-final-sub { font-size: 14px; color: var(--ink-2); line-height: 1.8; }
-.ht-textlink { color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
-
-/* Closing + footer */
-.ht-closing { margin-top: 32px; font-size: 13px; color: var(--ink-2); line-height: 2; text-align: center; }
-.ht-footer {
-    margin-top: 28px;
-    border-top: 1px solid var(--hairline);
-    padding: 28px 16px 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 8px;
-}
-.ht-footer-brand { font-size: 13px; letter-spacing: 0.4em; font-weight: 600; padding-inline-start: 0.4em; }
-.ht-footer-line { font-size: 13px; color: var(--ink-2); line-height: 1.8; }
-
-/* Floating WhatsApp */
-.ht-wa-float {
-    position: fixed;
-    bottom: 18px;
-    inset-inline-start: 18px;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: linear-gradient(180deg, #34d399 0%, #22b573 60%, #159a5e 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 0 #0e7a4a, 0 12px 24px rgba(14, 122, 74, 0.4);
-    z-index: 50;
-    transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-.ht-wa-float:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #0e7a4a, 0 16px 28px rgba(14, 122, 74, 0.45); }
-.ht-wa-float:active { transform: translateY(3px); box-shadow: 0 1px 0 #0e7a4a, 0 5px 12px rgba(14, 122, 74, 0.3); }
-.ht-wa-float svg { width: 28px; height: 28px; fill: #fff; }
-
-@media (min-width: 768px) {
-    .ht-hero { padding: 88px 48px 64px; }
-    .ht-hero-title { font-size: 40px; }
-    .ht-hero-sub { font-size: 16px; }
-    .ht-trip-grid { grid-template-columns: repeat(2, 1fr); }
-    .ht-reviews { grid-template-columns: repeat(3, 1fr); }
-    .ht-stat-num { font-size: 17px; }
-    .ht-stat-label { font-size: 13px; }
-    .ht-strip img { flex: 0 0 32%; width: 32%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .ht-anim, .ht-reveal { animation: none; transition: none; }
-    .ht-reveal.ht-reveal-arm { opacity: 1; transform: none; }
-    .ht-btn3d, .ht-btn3d:hover, .ht-btn3d:active, .ht-wa-float, .ht-wa-float:hover, .ht-wa-float:active { transition: none; transform: none; }
-}
-</style>
+<!-- Google Analytics 4 - the measurement ID lives in data/site.json (gaId) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+(function () {
+    fetch('data/site.json', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (site) {
+            if (!site || !site.gaId) return;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(site.gaId);
+            document.head.appendChild(s);
+            gtag('config', site.gaId);
+        })
+        .catch(function () {});
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
 
-    <div class="ht-hero">
+    <div class="ht-hero" id="ht-hero">
         <span class="ht-brand ht-anim" dir="ltr">HAIDY&nbsp;TRAVEL</span>
-        <h1 class="ht-hero-title ht-anim" style="animation-delay: 0.1s">استمتع بأفضل الرحلات بأقل الأسعار</h1>
-        <p class="ht-hero-sub ht-anim" style="animation-delay: 0.2s">رحلات يومية وليلة من القاهرة واسكندرية والمنصورة، والحجز ضغطة واحدة على واتساب.</p>
+        <h1 class="ht-hero-title ht-anim" style="animation-delay: 0.1s" id="hero-title">استمتع بأفضل الرحلات بأقل الأسعار</h1>
+        <p class="ht-hero-sub ht-anim" style="animation-delay: 0.2s" id="hero-sub">رحلات يومية وليلة من القاهرة واسكندرية والمنصورة، والحجز ضغطة واحدة على واتساب.</p>
         <div class="ht-hero-cta ht-anim" style="animation-delay: 0.3s">
-            <a class="ht-btn3d" href="https://wa.me/201030494082?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A8%D9%8A%D9%83+%D9%81%D9%8A+Haidy+Travel+%F0%9F%8C%B9+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%B1%D8%AD%D9%84%D8%A9.%0A%D8%B9%D8%AF%D8%AF+%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%3A%0A%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A%3A" target="_blank" rel="noopener noreferrer">احجز رحلتك على واتساب</a>
+            <a class="ht-btn3d" id="hero-cta" href="https://wa.me/201030494082" target="_blank" rel="noopener noreferrer">احجز رحلتك على واتساب</a>
             <a class="ht-ghost-link" href="#ht-trips">شوف الرحلات</a>
         </div>
     </div>
 
-    <div class="ht-countdown ht-anim" style="animation-delay: 0.35s" id="ht-countdown">
-        <span class="ht-count-label">فاضل على رحلة بورسعيد</span>
+    <div class="ht-countdown ht-anim" style="animation-delay: 0.35s" id="ht-countdown" hidden>
+        <span class="ht-count-label" id="cd-label">فاضل على الرحلة الجاية</span>
         <span class="ht-count-chip"><bdi id="cd-days">-</bdi> يوم</span>
         <span class="ht-count-chip"><bdi id="cd-hours">-</bdi> ساعة</span>
         <span class="ht-count-chip"><bdi id="cd-mins">-</bdi> دقيقة</span>
     </div>
 
     <div class="ht-reveal">
-        <div class="ht-stats">
-            <div class="ht-stat"><span class="ht-stat-num"><bdi>3</bdi> مدن</span><span class="ht-stat-label">قاهرة، اسكندرية، منصورة</span></div>
-            <div class="ht-stat"><span class="ht-stat-num">يومية وليلة</span><span class="ht-stat-label">رحلات لكل الأذواق</span></div>
-            <div class="ht-stat"><span class="ht-stat-num">ضغطة واحدة</span><span class="ht-stat-label">حجز مباشر على واتساب</span></div>
-        </div>
+        <div class="ht-stats" id="ht-stats"></div>
     </div>
 
     <div class="ht-reveal">
         <div class="ht-group" id="ht-trips">
             <h2 class="ht-group-heading">الرحلات الحالية</h2>
-            <div class="ht-trip-grid">
-                <div class="ht-trip-card">
-                    <div class="ht-trip-photo-wrap">
-                        <img class="ht-trip-photo" src="photos/ps-sca-water.jpg" alt="مراكب صيد ونوارس في ميناء بورسعيد" loading="lazy">
-                        <span class="ht-trip-badge">أماكن محدودة</span>
-                    </div>
-                    <div class="ht-trip-body">
-                        <span class="ht-trip-name">بورسعيد يومين بليلة</span>
-                        <span class="ht-trip-meta">السبت والأحد 5 و6 ديسمبر · يومين بليلة، فندق جراند أوتيل 5 نجوم</span>
-                        <span class="ht-trip-price">من 1500 جنيه</span>
-                        <a class="ht-btn3d ht-btn3d-sm" href="https://wa.me/201030494082?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A8%D9%8A%D9%83+%D9%81%D9%8A+Haidy+Travel+%F0%9F%8C%B9+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%B1%D8%AD%D9%84%D8%A9+%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF+%D9%8A%D9%88%D9%85+5+%D9%886+%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1.%0A%D8%B9%D8%AF%D8%AF+%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%3A%0A%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A%3A" target="_blank" rel="noopener noreferrer">احجز بورسعيد على واتساب</a>
-                    </div>
-                </div>
-                <div class="ht-trip-card">
-                    <div class="ht-trip-photo-wrap">
-                        <img class="ht-trip-photo" src="photos/rashid-sunrise.jpg" alt="مركب على النيل في رشيد وقت الشروق" loading="lazy">
-                        <span class="ht-trip-badge">عرض اليوم الواحد</span>
-                    </div>
-                    <div class="ht-trip-body">
-                        <span class="ht-trip-name">رشيد وادفينة</span>
-                        <span class="ht-trip-meta">رحلة يوم واحد · يوم كامل بالانتقالات والبرنامج</span>
-                        <span class="ht-trip-price">199 جنيه</span>
-                        <a class="ht-btn3d ht-btn3d-sm" href="https://wa.me/201030494082?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A8%D9%8A%D9%83+%D9%81%D9%8A+Haidy+Travel+%F0%9F%8C%B9+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%B1%D8%AD%D9%84%D8%A9+%D8%B1%D8%B4%D9%8A%D8%AF+%D9%88%D8%A7%D8%AF%D9%81%D9%8A%D9%86%D8%A9.%0A%D8%B9%D8%AF%D8%AF+%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%3A%0A%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A%3A" target="_blank" rel="noopener noreferrer">احجز رشيد على واتساب</a>
-                    </div>
-                </div>
-            </div>
+            <div class="ht-trip-grid" id="trip-grid"></div>
+            <p class="ht-caption" id="trips-empty" hidden>مفيش رحلات منشورة دلوقتي. تابعنا على واتساب عشان تعرف أول ما ننزل رحلة جديدة.</p>
         </div>
     </div>
 
-    <div class="ht-reveal">
-        <div class="ht-group">
-            <h2 class="ht-group-heading">رحلة بورسعيد بالتفصيل</h2>
-            <div class="ht-strip">
-                <img src="photos/ps-portfouad.jpg" alt="المعدية في قناة السويس وقت الغروب" loading="lazy">
-                <img src="photos/ps-beach.jpg" alt="شاطئ بورسعيد على البحر المتوسط" loading="lazy">
-                <img src="photos/ps-sca.jpg" alt="كورنيش بورسعيد على البحر المتوسط" loading="lazy">
-                <img src="photos/ps-sca-water.jpg" alt="مراكب صيد ونوارس في ميناء بورسعيد" loading="lazy">
-            </div>
-            <p class="ht-text">يومين بليلة في بورسعيد، إقامة بفندق جراند أوتيل 5 نجوم في شارع طرح البحر، قريب من كل الخدمات والمطاعم والكافيهات. السعر شامل الإقامة والانتقالات ذهاب وعودة والبرنامج السياحي كامل.</p>
-        </div>
-    </div>
+    <div id="trip-detail"></div>
 
-    <div class="ht-reveal">
-        <div class="ht-group">
-            <div class="ht-group-label">برنامج الرحلة</div>
-            <ol class="ht-numlist">
-                <li>زيارة حديقة فريال</li>
-                <li>جولة بالمعدية</li>
-                <li>زيارة جبل الملح</li>
-                <li>المسلة</li>
-                <li>سوق السمك</li>
-                <li>الممشي السياحي وساحة مصر</li>
-                <li>سوق البالة الجديد</li>
-                <li>حفلات شاطئ داعيه بيتش (اختياري)</li>
-                <li>سهرة في منطقة الجراج بأجواء مختلفة</li>
-            </ol>
-        </div>
-    </div>
-
-    <div class="ht-reveal">
-        <div class="ht-group">
-            <div class="ht-group-label">الأسعار حسب المدينة</div>
-            <div class="ht-table-wrap">
-                <table class="ht-table">
-                    <tr><th>نوع الغرفة</th><th>من القاهرة</th><th>من اسكندرية</th><th>من المنصورة</th></tr>
-                    <tr><td>سويت 4 أفراد</td><td>1750 بدل 2000</td><td>غير متاح</td><td>غير متاح</td></tr>
-                    <tr><td>غرفة ترابل</td><td>1800 بدل 2000</td><td>1530 بدل 1650</td><td>1500</td></tr>
-                    <tr><td>غرفة دبل</td><td>1900 بدل 2100</td><td>1600 بدل 1700</td><td>1550</td></tr>
-                    <tr><td>غرفة سنجل</td><td>2000 بدل 2300</td><td>1800 بدل 2000</td><td>1900</td></tr>
-                </table>
-            </div>
-            <div class="ht-caption">سعر الفرد بالجنيه المصري حسب مدينة التحرك، بعد الخصم.</div>
-            <div class="ht-callout">
-                <span class="ht-callout-title">خصم الجروبات</span>
-                في خصم إضافي للمجموعات الكبيرة بأفضل سعر. اسألنا عليه على واتساب.
-            </div>
-        </div>
-    </div>
-
-    <div class="ht-reveal">
-        <div class="ht-group">
-            <div class="ht-group-label">مواعيد وأماكن التحرك</div>
-            <div class="ht-facts">
-                <div class="ht-fact"><span class="ht-fact-label">من القاهرة</span><span class="ht-fact-value">التحرك 6:30 ص من عبد المنعم رياض، و7:00 ص من نادي السكة</span></div>
-                <div class="ht-fact"><span class="ht-fact-label">من اسكندرية</span><span class="ht-fact-value">التجمع 6:00 ص، والتحرك 6:30 ص من القائد إبراهيم وماك سموحة</span></div>
-                <div class="ht-fact"><span class="ht-fact-label">من المنصورة</span><span class="ht-fact-value">مكان وموعد التجمع يتأكدوا معاك على واتساب</span></div>
-            </div>
-        </div>
-    </div>
-
-    <div class="ht-reveal">
-        <div class="ht-group">
-            <div class="ht-group-label">السعر يشمل</div>
-            <ul class="ht-bullets">
-                <li>الإقامة بفندق جراند أوتيل 5 نجوم في شارع طرح البحر</li>
-                <li>الانتقالات ذهاب وعودة</li>
-                <li>البرنامج السياحي كامل</li>
-            </ul>
-            <div class="ht-caption">حفلات شاطئ داعيه بيتش اختيارية وتفاصيلها على واتساب.</div>
-        </div>
-    </div>
-
-    <div class="ht-reveal">
+    <div class="ht-reveal" id="reviews-section">
         <div class="ht-group">
             <h2 class="ht-group-heading">آراء المسافرين</h2>
-            <div class="ht-reviews">
-                <div class="ht-review"><span class="ht-review-quote">"رحلة منظمة والفندق كان تحفة، والمعاد مظبوط من أول التجمع لآخر الرجوع."</span><span class="ht-review-name">مسافر من القاهرة</span></div>
-                <div class="ht-review"><span class="ht-review-quote">"السعر على قد الإيد والبرنامج مليان، خدنا صور في كل حتة في بورسعيد."</span><span class="ht-review-name">مسافرة من اسكندرية</span></div>
-                <div class="ht-review"><span class="ht-review-quote">"حجزت على واتساب في دقيقتين، والرد كان سريع وكل حاجة اتأكدت قبل السفر."</span><span class="ht-review-name">مسافر من المنصورة</span></div>
-            </div>
-            <div class="ht-caption">نماذج مؤقتة لشكل القسم، هتتستبدل بآراء حقيقية من رسايل العملاء.</div>
+            <div class="ht-reviews" id="ht-reviews"></div>
         </div>
     </div>
 
@@ -459,76 +87,38 @@ body {
         </div>
     </div>
 
-    <div class="ht-reveal">
+    <div class="ht-reveal" id="faq-section">
         <div class="ht-group">
             <div class="ht-group-label">أسئلة شائعة</div>
-            <div class="ht-rows">
-                <div class="ht-row"><span class="ht-row-q">إزاي أدفع وأأكد حجزي؟</span><span class="ht-row-a">ابعتلنا على واتساب وهنقولك طريقة الدفع وتثبيت المقعد خطوة بخطوة.</span></div>
-                <div class="ht-row"><span class="ht-row-q">في خصم للجروبات؟</span><span class="ht-row-a">أيوه، في خصم إضافي للمجموعات الكبيرة بأفضل سعر.</span></div>
-                <div class="ht-row"><span class="ht-row-q">لو عايز ألغي أو أأجل؟</span><span class="ht-row-a">تفاصيل الإلغاء والتأجيل بتتأكد معانا على واتساب قبل ما تحجز.</span></div>
-                <div class="ht-row"><span class="ht-row-q">بتحركوا منين؟</span><span class="ht-row-a">من القاهرة واسكندرية والمنصورة، ونقطة التجمع بالظبط بنبعتهالك على واتساب.</span></div>
-            </div>
+            <div class="ht-rows" id="ht-faq"></div>
         </div>
     </div>
 
     <div class="ht-reveal">
         <div class="ht-final">
             <span class="ht-final-title">جاهز تحجز؟</span>
-            <span class="ht-final-sub">ابعتلنا على واتساب <bdi>01030494082</bdi> وهنظبطلك كل حاجة.</span>
-            <a class="ht-btn3d" href="https://wa.me/201030494082?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A8%D9%8A%D9%83+%D9%81%D9%8A+Haidy+Travel+%F0%9F%8C%B9+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%B1%D8%AD%D9%84%D8%A9.%0A%D8%B9%D8%AF%D8%AF+%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%3A%0A%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A%3A" target="_blank" rel="noopener noreferrer">كلمنا على واتساب</a>
-            <a class="ht-textlink" href="https://chat.whatsapp.com/Fs1ZfiKoRcb224cXs0ey6A" target="_blank" rel="noopener noreferrer">أو ادخل جروب الواتساب على طول</a>
+            <span class="ht-final-sub">ابعتلنا على واتساب <bdi id="final-phone">01030494082</bdi> وهنظبطلك كل حاجة.</span>
+            <a class="ht-btn3d" id="final-cta" href="https://wa.me/201030494082" target="_blank" rel="noopener noreferrer">كلمنا على واتساب</a>
+            <a class="ht-textlink" id="group-link" href="https://chat.whatsapp.com/Fs1ZfiKoRcb224cXs0ey6A" target="_blank" rel="noopener noreferrer">أو ادخل جروب الواتساب على طول</a>
         </div>
     </div>
 
     <div class="ht-reveal">
         <footer class="ht-footer">
-            <span class="ht-footer-brand" dir="ltr">HAIDY TRAVEL</span>
-            <span class="ht-footer-line"><span dir="ltr">© 2026 Haidy Travel</span> - جميع الحقوق محفوظة</span>
-            <span class="ht-footer-line">للحجز والاستفسار واتساب: <bdi>01030494082</bdi></span>
+            <span class="ht-footer-brand" dir="ltr" id="footer-brand">HAIDY TRAVEL</span>
+            <span class="ht-footer-line"><span dir="ltr">© <span id="footer-year">2026</span> Haidy Travel</span> - جميع الحقوق محفوظة</span>
+            <span class="ht-footer-line">للحجز والاستفسار واتساب: <bdi id="footer-phone">01030494082</bdi></span>
         </footer>
     </div>
 
 </div>
 
-<a class="ht-wa-float" href="https://wa.me/201030494082?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%A8%D9%8A%D9%83+%D9%81%D9%8A+Haidy+Travel+%F0%9F%8C%B9+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%B1%D8%AD%D9%84%D8%A9.%0A%D8%B9%D8%AF%D8%AF+%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AF%3A%0A%D9%85%D8%AD%D8%A7%D9%81%D8%B8%D8%AA%D9%8A%3A" target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">
+<a class="ht-wa-float" id="wa-float" href="https://wa.me/201030494082" target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">
     <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
-<script>
-(function () {
-    // Countdown
-    var target = new Date('2026-12-05T06:30:00+02:00').getTime();
-    var cd = document.getElementById('ht-countdown');
-    function tick() {
-        var diff = target - Date.now();
-        if (diff <= 0) {
-            cd.innerHTML = '<span class="ht-count-label">رحلة 5 و6 ديسمبر بدأت، اسألنا على الرحلات الجاية</span>';
-            return;
-        }
-        document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
-        document.getElementById('cd-hours').textContent = Math.floor((diff % 86400000) / 3600000);
-        document.getElementById('cd-mins').textContent = Math.floor((diff % 3600000) / 60000);
-    }
-    tick();
-    setInterval(tick, 30000);
+<noscript><p style="text-align:center;padding:16px">لو الصفحة مش ظاهرة كاملة، فعّل الجافاسكريبت في المتصفح أو كلمنا على واتساب 01030494082.</p></noscript>
 
-    // Scroll reveal
-    var els = Array.prototype.slice.call(document.querySelectorAll('.ht-reveal'));
-    if (!('IntersectionObserver' in window) || els.length === 0) {
-        els.forEach(function (el) { el.classList.add('ht-reveal-in'); });
-        return;
-    }
-    els.forEach(function (el) { el.classList.add('ht-reveal-arm'); });
-    var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('ht-reveal-in');
-                io.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(function (el) { io.observe(el); });
-})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
