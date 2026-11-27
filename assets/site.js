@@ -9,7 +9,7 @@
         heroImage: 'photos/ps-gull.jpg',
         phoneDisplay: '01030494082',
         phoneIntl: '201030494082',
-        waMessage: 'أهلاً بيك في Haidy Travel 🌹 عايز أحجز رحلة.\nعدد الأفراد:\nمحافظتي:',
+        waMessage: 'أهلاً بيك في Haidy Travel عايز أحجز رحلة.\nعدد الأفراد:\nمحافظتي:',
         groupLink: 'https://chat.whatsapp.com/Fs1ZfiKoRcb224cXs0ey6A',
         stats: [],
         reviews: [],
@@ -84,7 +84,7 @@
     }
 
     function tripWaText(site, trip) {
-        var base = site.waMessage || 'أهلاً بيك في Haidy Travel 🌹 عايز أحجز رحلة.';
+        var base = site.waMessage || 'أهلاً بيك في Haidy Travel عايز أحجز رحلة.';
         var head = 'عايز أحجز رحلة ' + (trip.title || '');
         if (trip.dates) head += ' (' + trip.dates + ')';
         return head + '.\n' + base.split('\n').slice(1).join('\n');
