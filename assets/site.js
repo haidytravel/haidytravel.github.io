@@ -248,7 +248,7 @@
             var tripLabel = opt ? opt.text : '';
             var notes = notesEl.value.trim();
             var lines = [
-                'حجز جديد من الموقع 🌹',
+                'حجز جديد من الموقع',
                 'الاسم: ' + name,
                 'الموبايل: ' + phone,
                 'الرحلة: ' + tripLabel,
