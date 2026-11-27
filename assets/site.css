@@ -151,6 +151,63 @@ body {
 .ht-trip-meta { font-size: 13px; color: var(--ink-2); line-height: 1.7; }
 .ht-trip-price { font-size: 17px; font-weight: 700; color: var(--teal); }
 
+/* Booking form */
+.ht-booking {
+    border: 1px solid var(--hairline);
+    border-radius: 24px;
+    background: #fff;
+    padding: 22px 18px;
+}
+.ht-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.ht-field-label { font-size: 13px; font-weight: 700; color: var(--ink); }
+.ht-req { color: #b3261e; }
+.ht-optional { font-weight: 400; color: var(--ink-2); font-size: 12px; }
+.ht-input {
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--page);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 12px 14px;
+    width: 100%;
+    min-height: 48px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ht-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgb(115 168 154 / 0.18); }
+.ht-input.ht-invalid { border-color: #b3261e; }
+.ht-input-ltr { direction: ltr; text-align: right; }
+textarea.ht-input { resize: vertical; min-height: 84px; line-height: 1.7; }
+.ht-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238a716e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+    padding-inline-end: 38px;
+}
+.ht-field-error { font-size: 12.5px; color: #b3261e; line-height: 1.6; }
+.ht-booking-submit {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 4px;
+}
+.ht-booking-caption { text-align: center; margin-top: 12px; }
+.ht-booking-done {
+    font-size: 14px;
+    line-height: 1.8;
+    background: var(--raised);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin: 12px 0 0;
+    text-align: center;
+}
+.ht-booking-done a { color: var(--ink); font-weight: 700; }
+.ht-trip-wa { font-size: 13px; }
+
 /* Photo strip */
 .ht-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
 .ht-strip img { flex: 0 0 78%; width: 78%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; scroll-snap-align: start; }

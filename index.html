@@ -44,7 +44,7 @@ gtag('js', new Date());
         <h1 class="ht-hero-title ht-anim" style="animation-delay: 0.1s" id="hero-title">استمتع بأفضل الرحلات بأقل الأسعار</h1>
         <p class="ht-hero-sub ht-anim" style="animation-delay: 0.2s" id="hero-sub">رحلات يومية وليلة من القاهرة واسكندرية والمنصورة، والحجز ضغطة واحدة على واتساب.</p>
         <div class="ht-hero-cta ht-anim" style="animation-delay: 0.3s">
-            <a class="ht-btn3d" id="hero-cta" href="https://wa.me/201030494082" target="_blank" rel="noopener noreferrer">احجز رحلتك على واتساب</a>
+            <a class="ht-btn3d" id="hero-cta" href="#booking">احجز رحلتك</a>
             <a class="ht-ghost-link" href="#ht-trips">شوف الرحلات</a>
         </div>
     </div>
@@ -68,6 +68,40 @@ gtag('js', new Date());
         </div>
     </div>
 
+    <div class="ht-reveal" id="booking">
+        <div class="ht-group">
+            <h2 class="ht-group-heading">احجز رحلتك</h2>
+            <form class="ht-booking" id="booking-form" novalidate>
+                <div class="ht-field">
+                    <label class="ht-field-label" for="bk-name">الاسم <span class="ht-req">*</span></label>
+                    <input class="ht-input" id="bk-name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك">
+                    <span class="ht-field-error" id="bk-name-err" hidden>اكتب اسمك عشان نقدر نأكد الحجز.</span>
+                </div>
+                <div class="ht-field">
+                    <label class="ht-field-label" for="bk-phone">رقم الموبايل <span class="ht-req">*</span></label>
+                    <input class="ht-input ht-input-ltr" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678">
+                    <span class="ht-field-error" id="bk-phone-err" hidden>اكتب رقم موبايل صحيح، مثال: 01012345678.</span>
+                </div>
+                <div class="ht-field">
+                    <label class="ht-field-label" for="bk-trip">الرحلة <span class="ht-req">*</span></label>
+                    <select class="ht-input ht-select" id="bk-trip" name="trip"></select>
+                </div>
+                <div class="ht-field">
+                    <label class="ht-field-label" for="bk-seats">عدد المقاعد <span class="ht-req">*</span></label>
+                    <input class="ht-input" id="bk-seats" name="seats" type="number" min="1" max="60" step="1" value="1" inputmode="numeric">
+                    <span class="ht-field-error" id="bk-seats-err" hidden>عدد المقاعد لازم يكون 1 على الأقل.</span>
+                </div>
+                <div class="ht-field">
+                    <label class="ht-field-label" for="bk-notes">ملاحظات <span class="ht-optional">(اختياري)</span></label>
+                    <textarea class="ht-input" id="bk-notes" name="notes" rows="3" placeholder="أي تفاصيل تانية: مدينة التحرك، نوع الغرفة، خصم جروب..."></textarea>
+                </div>
+                <button class="ht-btn3d ht-booking-submit" type="submit">ابعت الحجز على واتساب</button>
+                <p class="ht-caption ht-booking-caption">دوس الزرار وهيتفتح واتساب برسالة جاهزة فيها تفاصيل حجزك، دوس إرسال بس وهنأكدلك الحجز.</p>
+                <p class="ht-booking-done" id="bk-done" hidden>اتفتح واتساب برسالة الحجز ✅ لو ما اتفتحش عندك، <a id="bk-done-link" href="https://wa.me/201030494082" target="_blank" rel="noopener noreferrer">دوس هنا</a>.</p>
+            </form>
+        </div>
+    </div>
+
     <div id="trip-detail"></div>
 
     <div class="ht-reveal" id="reviews-section">
@@ -81,9 +115,9 @@ gtag('js', new Date());
         <div class="ht-group">
             <h2 class="ht-group-heading">ازاي تحجز في 3 خطوات</h2>
             <ol class="ht-numlist">
-                <li>اختار رحلتك من الرحلات الحالية فوق.</li>
-                <li>دوس زرار واتساب، هيتفتح شات معانا برسالة جاهزة فيها اسم الرحلة.</li>
-                <li>كمّل عدد الأفراد ومحافظتك وابعت، وهنأكدلك الحجز.</li>
+                <li>اختار رحلتك من الرحلات الحالية فوق ودوس "احجز رحلتك".</li>
+                <li>املأ فورم الحجز: الاسم ورقم الموبايل وعدد المقاعد.</li>
+                <li>دوس "ابعت الحجز على واتساب"، هيتفتح شات معانا برسالة جاهزة فيها كل التفاصيل، ابعتها وهنأكدلك الحجز.</li>
             </ol>
         </div>
     </div>

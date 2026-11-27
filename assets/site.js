@@ -40,7 +40,6 @@
                 "linear-gradient(180deg, rgba(15,23,42,0.25) 0%, rgba(15,23,42,0.72) 100%), url('" +
                 site.heroImage.replace(/'/g, "\\'") + "')";
         }
-        var heroCta = $('hero-cta'); if (heroCta) heroCta.href = waLink(site);
         var finalCta = $('final-cta'); if (finalCta) finalCta.href = waLink(site);
         var float = $('wa-float'); if (float) float.href = waLink(site);
         var group = $('group-link');
@@ -108,7 +107,8 @@
                 '<span class="ht-trip-name">' + esc(trip.title) + '</span>' +
                 '<span class="ht-trip-meta">' + [trip.dates, trip.summary].filter(Boolean).map(esc).join(' · ') + '</span>' +
                 (price ? '<span class="ht-trip-price">' + esc(price) + '</span>' : '') +
-                '<a class="ht-btn3d ht-btn3d-sm" href="' + esc(waLink(site, tripWaText(site, trip))) + '" target="_blank" rel="noopener noreferrer">احجز ' + esc((trip.title || '').split(' ')[0]) + ' على واتساب</a>' +
+                '<a class="ht-btn3d ht-btn3d-sm ht-book-trip" href="#booking" data-trip="' + esc(trip.id || '') + '">احجز رحلتك</a>' +
+                '<a class="ht-textlink ht-trip-wa" href="' + esc(waLink(site, tripWaText(site, trip))) + '" target="_blank" rel="noopener noreferrer">أو على واتساب مباشرة</a>' +
                 '</div></div>';
         }).join('');
     }
@@ -175,6 +175,100 @@
         box.innerHTML = hasDetail ? html : '';
     }
 
+    function initBooking(site, data) {
+        var form = $('booking-form');
+        if (!form) return;
+        var select = $('bk-trip');
+        var nameEl = $('bk-name');
+        var phoneEl = $('bk-phone');
+        var seatsEl = $('bk-seats');
+        var notesEl = $('bk-notes');
+        var trips = activeTrips(data);
+
+        select.innerHTML = trips.map(function (t) {
+            var label = t.title + (t.dates ? ' - ' + t.dates : '');
+            return '<option value="' + esc(t.id || '') + '">' + esc(label) + '</option>';
+        }).join('');
+        var featured = trips.filter(function (t) { return t.featured; })[0] || trips[0];
+        if (featured) select.value = featured.id;
+
+        function setTrip(id) {
+            if (!id) return;
+            for (var i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === id) { select.value = id; return; }
+            }
+        }
+
+        // "احجز رحلتك" buttons on trip cards preselect the trip, then the anchor scrolls to the form
+        document.addEventListener('click', function (ev) {
+            var a = ev.target && ev.target.closest ? ev.target.closest('.ht-book-trip') : null;
+            if (!a) return;
+            setTrip(a.getAttribute('data-trip'));
+        });
+
+        // deep link: ?trip=<id>#booking
+        var m = window.location.search.match(/[?&]trip=([^&]+)/);
+        if (m) {
+            try { setTrip(decodeURIComponent(m[1])); } catch (e) { setTrip(m[1]); }
+        }
+
+        function setValid(el, errId, ok) {
+            el.classList.toggle('ht-invalid', !ok);
+            var err = $(errId);
+            if (err) err.hidden = ok;
+        }
+
+        [nameEl, phoneEl, seatsEl].forEach(function (el) {
+            el.addEventListener('input', function () {
+                el.classList.remove('ht-invalid');
+                var err = $(el.id + '-err');
+                if (err) err.hidden = true;
+            });
+        });
+
+        form.addEventListener('submit', function (ev) {
+            ev.preventDefault();
+            var name = nameEl.value.trim();
+            var phone = phoneEl.value.replace(/[\s\-()]/g, '');
+            var seats = parseInt(seatsEl.value, 10);
+
+            var okName = name.length >= 2;
+            var okPhone = /^\+?\d{10,13}$/.test(phone);
+            var okSeats = !isNaN(seats) && seats >= 1;
+            setValid(nameEl, 'bk-name-err', okName);
+            setValid(phoneEl, 'bk-phone-err', okPhone);
+            setValid(seatsEl, 'bk-seats-err', okSeats);
+            if (!okName || !okPhone || !okSeats) {
+                var firstBad = !okName ? nameEl : (!okPhone ? phoneEl : seatsEl);
+                firstBad.focus();
+                return;
+            }
+
+            var opt = select.options[select.selectedIndex];
+            var tripLabel = opt ? opt.text : '';
+            var notes = notesEl.value.trim();
+            var lines = [
+                'حجز جديد من الموقع 🌹',
+                'الاسم: ' + name,
+                'الموبايل: ' + phone,
+                'الرحلة: ' + tripLabel,
+                'عدد المقاعد: ' + seats
+            ];
+            if (notes) lines.push('ملاحظات: ' + notes);
+            var url = waLink(site, lines.join('\n'));
+
+            if (window.gtag) {
+                try { gtag('event', 'booking_submit', { trip_id: select.value, seats: seats }); } catch (e) {}
+            }
+
+            var done = $('bk-done');
+            var doneLink = $('bk-done-link');
+            if (doneLink) doneLink.href = url;
+            if (done) done.hidden = false;
+            window.open(url, '_blank', 'noopener');
+        });
+    }
+
     function startCountdown(data) {
         var box = $('ht-countdown');
         if (!box) return;
@@ -228,6 +322,7 @@
             renderSite(site);
             renderTrips(site, data);
             renderDetail(site, data);
+            initBooking(site, data);
             startCountdown(data);
             startReveal();
         }).catch(function () {
