@@ -349,7 +349,7 @@
         var d = upcoming ? daysUntil(upcoming.startAt) : null;
 
         var html = '' +
-            '<div class="page-head"><div><h2>أهلاً بيك 👋</h2>' +
+            '<div class="page-head"><div><h2>أهلاً بيك</h2>' +
             '<div class="muted">ده ملخص الموقع دلوقتي. أي تعديل بتعمله بيتنشر لما تدوس "نشر التغييرات".</div></div></div>' +
             '<div class="stat-grid">' +
             '<div class="stat"><div class="stat-label">رحلات منشورة</div><div class="stat-value">' + active.length + '</div><div class="stat-sub">ظاهرة على الموقع</div></div>' +
