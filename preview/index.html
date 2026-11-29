@@ -118,6 +118,16 @@ section{padding:52px 0}h2.t{font-size:28px}.sub{font-size:15px;margin-bottom:24p
 
 <section id="faq"><div class="wrap rv" style="max-width:860px"><h2 class="t">أسئلة بتتسأل كتير</h2><p class="sub">&nbsp;</p><div class="faq" id="fq"></div></div></section>
 
+<section id="book"><div class="wrap rv" style="max-width:720px"><h2 class="t">احجز مكانك</h2><p class="sub">املا البيانات وهنكلمك على واتساب لتأكيد الحجز. بياناتك بتتبعت لنا بس.</p>
+<form id="bf" class="card" style="padding:22px;display:grid;gap:14px" autocomplete="on"><input name="website" tabindex="-1" autocomplete="off" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" aria-hidden="true">
+<label>الاسم<input name="name" required maxlength="80" style="width:100%;margin-top:6px;padding:13px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.05);color:var(--fg);font:inherit"></label>
+<label>رقم الموبايل<input name="phone" type="tel" inputmode="tel" required maxlength="20" style="width:100%;margin-top:6px;padding:13px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.05);color:var(--fg);font:inherit"></label>
+<label>الرحلة<select name="trip" id="bft" required style="width:100%;margin-top:6px;padding:13px;border-radius:14px;border:1px solid var(--bd);background:#0c1020;color:var(--fg);font:inherit"></select></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><label>عدد الأفراد<input name="people" type="number" min="1" max="50" value="2" required style="width:100%;margin-top:6px;padding:13px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.05);color:var(--fg);font:inherit"></label>
+<label>مدينة التحرك<select name="city" style="width:100%;margin-top:6px;padding:13px;border-radius:14px;border:1px solid var(--bd);background:#0c1020;color:var(--fg);font:inherit"><option>القاهرة</option><option>إسكندرية</option><option>المنصورة</option></select></label></div>
+<label>ملاحظات (اختياري)<input name="notes" maxlength="300" style="width:100%;margin-top:6px;padding:13px;border-radius:14px;border:1px solid var(--bd);background:rgba(255,255,255,.05);color:var(--fg);font:inherit"></label>
+<button class="btn" type="submit" id="bfs" style="justify-content:center">ابعت طلب الحجز</button><div id="bfm" style="text-align:center;color:var(--mut);font-size:14px;min-height:20px"></div></form></div></section>
+
 <section class="cta2"><div class="wrap rv"><h2>جاهز تحجز؟</h2><p style="color:var(--mut);font-size:18px">كلمنا على واتساب ونرد عليك</p><div class="num" id="num"></div><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn" id="finwa" href="#">ابدأ المحادثة على واتساب</a><a class="btn g" id="grp" href="#">انضم لجروب الرحلات</a></div></div></section>
 <footer>© Haidy Travel · رحلات من القاهرة واسكندرية والمنصورة</footer>
 <script>
@@ -171,5 +181,15 @@ var io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.
 if(location.search.indexOf("shot")>-1){document.body.insertAdjacentHTML("beforeend","<style>.rv{transition:none!important}</style>")};if(location.search.indexOf("shot")>-1)document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
 });
 })();
+
+(function(){var f=document.getElementById('bf');if(!f)return;
+Promise.all([0,fetch('../data/trips.json').then(r=>r.json())]).then(function(a){
+var ts=(a[1].trips||[]).filter(function(t){return t.status!=='paused'});
+document.getElementById('bft').innerHTML=ts.map(function(t){return '<option>'+t.title+'</option>'}).join('');
+f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('bfm'),b=document.getElementById('bfs');
+var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.source='site';
+var IU='https://script.google.com/macros/s/AKfycby5qe-ItvV8-zcbdbYXTCbEP5Hpx7cVIyrYFTRnBdze9P7OnAd60Q6PVeljZi7a1eM/exec';if(!IU){m.textContent='نموذج الحجز لسه مش متوصل. كلمنا على واتساب.';return}
+b.disabled=true;m.textContent='جاري الإرسال...';
+fetch(IU,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(){m.textContent='وصلنا طلبك. هنكلمك على واتساب قريب.';f.reset()}).catch(function(){m.textContent='حصلت مشكلة. جرب تاني أو كلمنا على واتساب.'}).then(function(){b.disabled=false})})})})();
 </script>
 </body></html>
