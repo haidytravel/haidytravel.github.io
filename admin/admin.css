@@ -464,3 +464,8 @@ main {
     .modal { padding: 0; }
     .modal-card { border-radius: 0; min-height: 100vh; }
 }
+
+.hz-g2 { grid-template-columns: repeat(2, 1fr); }
+.hz-g3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .hz-g3 { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .hz-g2 { grid-template-columns: 1fr; } }

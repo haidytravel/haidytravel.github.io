@@ -1,6 +1,7 @@
 /* Haidy Travel - admin dashboard (GitHub-backed CMS) */
 (function () {
     'use strict';
+    try { localStorage.setItem('hz_nt', '1'); } catch (e) {}
 
     var OWNER = 'haidytravel';
     var REPO = 'haidytravel.github.io';
@@ -335,6 +336,7 @@
         if (state.tab === 'overview') renderOverview();
         else if (state.tab === 'trips') renderTrips();
         else if (state.tab === 'settings') renderSettings();
+        else if ((state.tab === 'bookings' || state.tab === 'stats') && window.HZPanel) window.HZPanel.render(state.tab, $('#main'), { state: state, esc: esc, toast: toast });
         else renderHelp();
     }
 
@@ -533,6 +535,10 @@
             field('موعد الرحلة (للعداد)', 'startAt', t.startAt, { type: 'datetime' }) +
             '</div>' +
             '<div style="display:flex;gap:24px;flex-wrap:wrap">' +
+            '<div class="field-row">' +
+            field('عدد المقاعد الكلي (اختياري)', 'seatsTotal', t.seatsTotal, { type: 'number', placeholder: '20' }) +
+            field('المقاعد المتبقية (اختياري)', 'seatsLeft', t.seatsLeft, { type: 'number', placeholder: '8' }) +
+            '</div><div class="muted" style="margin-bottom:10px">لو سيبتهم فاضيين مش هيظهر عداد مقاعد على كارت الرحلة.</div>' +
             switchField('ظاهرة على الموقع', 'statusActive', true) +
             switchField('رحلة مميزة (تظهر بالتفصيل)', 'featured', t.featured) +
             '</div>' +
@@ -619,10 +625,31 @@
 
     function closeModal() { $('#modal-root').innerHTML = ''; }
 
+
+    var SEC_NAMES = { trips: 'الرحلات الحالية', calc: 'احسب رحلتك (الأسعار)', program: 'برنامج الرحلة', pickup: 'مواعيد وأماكن التحرك', faq: 'الأسئلة الشائعة', book: 'فورم الحجز', cta2: 'عندك سؤال؟ (واتساب والجروب)' };
+    function ensureSite(s) {
+        if (!s.payment) s.payment = {};
+        var P = s.payment;
+        if (P.method == null) P.method = 'فودافون كاش';
+        if (P.number == null) P.number = '01030494082';
+        if (P.deposit == null) P.deposit = 'العربون نص المبلغ، والباقي أثناء الرحلة.';
+        if (P.cancel == null) P.cancel = 'لو ألغيت، الفلوس بترجع بنفس طريقة الدفع.';
+        if (s.inquiryMsg == null) s.inquiryMsg = 'أهلاً، عندي استفسار عن رحلات Haidy Travel';
+        if (s.footer == null) s.footer = '© Haidy Travel · رحلات من القاهرة واسكندرية والمنصورة';
+        if (!Array.isArray(s.cities) || !s.cities.length) s.cities = ['القاهرة', 'إسكندرية', 'المنصورة'];
+        if (!s.social) s.social = { facebook: '', instagram: '', tiktok: '' };
+        if (!s.success) s.success = { title: 'وصلنا طلب الحجز', text: 'هنكلمك قريب لتأكيده.' };
+        var ids = Object.keys(SEC_NAMES), cur = Array.isArray(s.sections) ? s.sections : [];
+        var have = {}; cur.forEach(function (x) { have[x.id] = 1; });
+        ids.forEach(function (id) { if (!have[id]) cur.push({ id: id, visible: true }); });
+        s.sections = cur.filter(function (x) { return SEC_NAMES[x.id]; });
+    }
+
     function renderSettings() {
         var s = state.site;
+        ensureSite(s);
         var html = '<div class="page-head"><div><h2>إعدادات الموقع</h2>' +
-            '<div class="muted">الاسم، بيانات التواصل، نصوص الصفحة الرئيسية، وآراء العملاء.</div></div>' +
+            '<div class="muted">الاسم، التواصل، الدفع، الأسئلة الشائعة، وترتيب أقسام الموقع.</div></div>' +
             '<div class="page-head-actions"><button class="btn" data-action="backup">نسخ احتياطي ⬇</button></div></div>';
 
         html += '<div class="card"><div class="section-title">هوية الموقع</div>' +
@@ -650,19 +677,6 @@
             '<div style="margin-top:10px"><a class="btn btn-sm" href="' + GA_URL + '" target="_blank" rel="noopener">فتح Google Analytics ↗</a></div>' +
             '</div>';
 
-        html += '<div class="card"><div class="section-title">آراء العملاء</div>' +
-            (s.reviews || []).map(function (r, i) {
-                return '<div class="card" style="box-shadow:none;margin-bottom:10px;padding:12px">' +
-                    '<div class="field-row">' +
-                    '<input type="text" data-path="reviews.' + i + '.name" value="' + esc(r.name) + '" placeholder="اسم العميل أو مدينته">' +
-                    '<div></div></div>' +
-                    '<textarea data-path="reviews.' + i + '.quote" rows="2" placeholder="رأي العميل" style="margin-top:8px">' + esc(r.quote) + '</textarea>' +
-                    '<button class="btn btn-sm btn-danger" data-action="review-remove" data-index="' + i + '" style="margin-top:8px">حذف الرأي</button>' +
-                    '</div>';
-            }).join('') +
-            '<button class="btn btn-sm" data-action="review-add">+ إضافة رأي</button>' +
-            '</div>';
-
         html += '<div class="card"><div class="section-title">الأسئلة الشائعة</div>' +
             (s.faq || []).map(function (f, i) {
                 return '<div class="card" style="box-shadow:none;margin-bottom:10px;padding:12px">' +
@@ -674,16 +688,42 @@
             '<button class="btn btn-sm" data-action="faq-add">+ إضافة سؤال</button>' +
             '</div>';
 
-        html += '<div class="card"><div class="section-title">أرقام الصفحة الرئيسية</div>' +
-            (s.stats || []).map(function (st, i) {
-                return '<div class="list-row">' +
-                    '<input type="text" data-path="stats.' + i + '.num" value="' + esc(st.num) + '" placeholder="3 مدن" style="max-width:160px">' +
-                    '<input type="text" data-path="stats.' + i + '.label" value="' + esc(st.label) + '" placeholder="قاهرة، اسكندرية، منصورة">' +
-                    '<button class="btn btn-sm btn-icon btn-danger" data-action="stat-remove" data-index="' + i + '">✕</button>' +
-                    '</div>';
-            }).join('') +
-            '<button class="btn btn-sm" data-action="stat-add">+ إضافة رقم</button>' +
+        html += '<div class="card"><div class="section-title">الدفع ورسالة الحجز</div>' +
+            '<div class="muted" style="margin-bottom:10px">بيظهر تحت فورم الحجز، وفي رسالة التأكيد، وفي سؤال الدفع.</div>' +
+            '<div class="field-row">' +
+            field('طريقة الدفع', 'payment.method', s.payment.method, { placeholder: 'فودافون كاش' }) +
+            field('رقم الدفع', 'payment.number', s.payment.number, { dir: 'ltr', placeholder: '01030494082' }) +
+            '</div>' +
+            field('جملة العربون', 'payment.deposit', s.payment.deposit) +
+            field('جملة الإلغاء', 'payment.cancel', s.payment.cancel) +
+            field('عنوان رسالة النجاح بعد الحجز', 'success.title', s.success.title) +
+            field('نص رسالة النجاح', 'success.text', s.success.text) +
+            field('رسالة زرار واتساب للاستفسار', 'inquiryMsg', s.inquiryMsg) +
             '</div>';
+
+        html += '<div class="card"><div class="section-title">مدن التحرك في فورم الحجز</div>' +
+            s.cities.map(function (c, i) {
+                return '<div class="list-row"><input type="text" data-path="cities.' + i + '" value="' + esc(c) + '">' +
+                    '<button class="btn btn-sm btn-icon btn-danger" data-action="city-remove" data-index="' + i + '">✕</button></div>';
+            }).join('') +
+            '<button class="btn btn-sm" data-action="city-add">+ إضافة مدينة</button>' +
+            '<div class="muted" style="margin-top:8px">لازم الاسم يطابق اسم العمود في جدول أسعار الرحلة عشان الحساب يشتغل.</div></div>';
+
+        html += '<div class="card"><div class="section-title">ترتيب أقسام الموقع</div>' +
+            '<div class="muted" style="margin-bottom:10px">حرك القسم لفوق أو تحت، أو اقفله لو مش عايزه يظهر.</div>' +
+            s.sections.map(function (x, i) {
+                return '<div class="list-row" style="align-items:center">' +
+                    '<label class="switch" style="margin:0;flex:1"><input type="checkbox" data-path="sections.' + i + '.visible"' + (x.visible !== false ? ' checked' : '') + '><span>' + esc(SEC_NAMES[x.id]) + '</span></label>' +
+                    '<button class="btn btn-sm btn-icon" data-action="sec-up" data-index="' + i + '"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+                    '<button class="btn btn-sm btn-icon" data-action="sec-down" data-index="' + i + '"' + (i === s.sections.length - 1 ? ' disabled' : '') + '>▼</button></div>';
+            }).join('') + '</div>';
+
+        html += '<div class="card"><div class="section-title">أسفل الصفحة والسوشيال</div>' +
+            field('نص الفوتر', 'footer', s.footer) +
+            field('لينك فيسبوك (اختياري)', 'social.facebook', s.social.facebook, { dir: 'ltr', placeholder: 'https://facebook.com/...' }) +
+            field('لينك إنستجرام (اختياري)', 'social.instagram', s.social.instagram, { dir: 'ltr', placeholder: 'https://instagram.com/...' }) +
+            field('لينك تيك توك (اختياري)', 'social.tiktok', s.social.tiktok, { dir: 'ltr', placeholder: 'https://tiktok.com/@...' }) +
+            '<div class="muted">اللينك بيظهر في الفوتر بس لو كتبته.</div></div>';
 
         $('#main').innerHTML = html;
     }
@@ -905,6 +945,13 @@
                 state.site.stats.splice(index, 1);
                 markDirty(); renderSettings();
                 break;
+            case 'city-add': state.site.cities.push(''); markDirty(); renderSettings(); break;
+            case 'city-remove': state.site.cities.splice(index, 1); markDirty(); renderSettings(); break;
+            case 'sec-up': case 'sec-down': {
+                var j = action === 'sec-up' ? index - 1 : index + 1, arr = state.site.sections;
+                if (j >= 0 && j < arr.length) { var tmp = arr[index]; arr[index] = arr[j]; arr[j] = tmp; markDirty(); renderSettings(); }
+                break;
+            }
             case 'backup':
                 backup();
                 break;
