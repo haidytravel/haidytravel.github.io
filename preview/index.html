@@ -80,6 +80,7 @@ footer{padding:36px;text-align:center;color:var(--mut);font-size:14px;border-top
 .ph-banner{position:fixed;top:0;left:0;right:0;z-index:50;background:#f4b860;color:#1a1204;text-align:center;font-size:13px;font-weight:700;padding:5px}
 .rv{opacity:0;transform:translateY(26px);transition:all .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media(max-width:860px){
+.logo{letter-spacing:.06em;font-size:14px;white-space:nowrap}.logo i{width:22px;height:22px;flex:none}nav .btn{white-space:nowrap;padding:9px 14px!important;font-size:13px!important}
 .wrap{padding:0 18px}nav{padding:16px 18px}.links{display:none}.hero{min-height:720px}.hero .in{grid-template-columns:1fr;padding:110px 0 40px}.hero h1{font-size:42px}.hero p.s{font-size:17px}
 section{padding:52px 0}h2.t{font-size:28px}.sub{font-size:15px;margin-bottom:24px}.trips,.two,.pick{grid-template-columns:1fr}.prog{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.gal div{height:150px}
 .cta2 h2{font-size:30px}.cta2 .num{font-size:26px}.btn{font-size:15px;padding:13px 22px}.calc{padding:20px}.total b{font-size:32px}.price{font-size:28px}.ptab{font-size:12.5px}.ptab th,.ptab td{padding:9px 4px}.fab{left:14px;bottom:14px;width:54px;height:54px}}
@@ -167,7 +168,7 @@ function calc(){
 $('sc').onclick=e=>{if(e.target.dataset.c!=null){st.c=+e.target.dataset.c;calc()}};
 $('sr').onclick=e=>{if(e.target.dataset.r!=null&&!e.target.disabled){st.r=+e.target.dataset.r;calc()}};
 $('mi').onclick=()=>{st.n=Math.max(1,st.n-1);calc()};$('pl').onclick=()=>{st.n=Math.min(20,st.n+1);calc()};
-st.c=Math.max(0,pt.columns.length-2);calc();
+st.c=Math.max(0,pt.columns.length-2);calc();window.HZ_sync=function(city,n){var k=function(x){return String(x).replace('من ','').replace(/[أإآ]/g,'ا').trim()};for(var i=0;i<pt.columns.length;i++)if(k(pt.columns[i])===k(city)){st.c=i;break}if(n>=1)st.n=Math.min(50,n);calc()};
 $('ptab').innerHTML='<tr><th>الغرفة</th>'+pt.columns.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>'+pt.rows.map(r=>'<tr><td>'+esc(r.room)+'</td>'+r.prices.map(p=>{var m=String(p).split(' بدل ');return '<td>'+(m.length>1?'<b>'+esc(m[0])+'</b> <s>'+esc(m[1])+'</s>':esc(p))+'</td>'}).join('')+'</tr>').join('');
 $('pnote').textContent=feat.priceNote;$('cot').textContent=feat.callout.title;$('cox').textContent=feat.callout.text;
 // program & gallery
@@ -188,14 +189,18 @@ var ts=(a[1].trips||[]).filter(function(t){return t.status!=='paused'});
 document.getElementById('bft').innerHTML=ts.map(function(t){return '<option>'+t.title+'</option>'}).join('');
 var sum=document.getElementById('bsum');
 function opt(sel,txt){for(var i=0;i<sel.options.length;i++)if(sel.options[i].text.replace(/[أإآ]/g,'ا')===String(txt).replace(/[أإآ]/g,'ا')){sel.selectedIndex=i;return true}return false}
-window.hzFill=function(){var h=window.HZ;if(!h)return;opt(f.trip,h.trip);opt(f.city,h.city);f.people.value=h.n;
-sum.style.display='block';sum.innerHTML='ملخص حسابك: <b>'+h.trip+'</b><br>التحرك من '+h.city+' · '+h.room+' · '+h.n+' أفراد<br>الإجمالي التقديري: <b>'+h.total.toLocaleString('en-US')+' ج</b>';
-document.getElementById('book').scrollIntoView({behavior:'smooth'})};
+function render(){var h=window.HZ;if(!h)return;var ok=f.trip.value===h.trip;
+if(!ok){sum.style.display='none';return}
+sum.style.display='block';sum.innerHTML='ملخص حجزك: <b>'+h.trip+'</b><br>التحرك من '+h.city+' · '+h.room+' · '+h.n+' أفراد<br>الإجمالي التقديري: <b>'+h.total.toLocaleString('en-US')+' ج</b>'}
+function sync(){if(window.HZ_sync){var n=parseInt(f.people.value,10);window.HZ_sync(f.city.options[f.city.selectedIndex].text,n>=1?n:0)}render()}
+window.hzFill=function(){var h=window.HZ;if(!h)return;opt(f.trip,h.trip);opt(f.city,h.city);f.people.value=h.n;render();document.getElementById('book').scrollIntoView({behavior:'smooth'})};
+f.city.addEventListener('change',sync);f.people.addEventListener('input',sync);f.people.addEventListener('change',sync);
+sync();
 document.getElementById('calcwa').addEventListener('click',function(e){e.preventDefault();window.hzFill()});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-trip]');if(a){opt(f.trip,a.dataset.trip);if(window.HZ&&window.HZ.trip!==a.dataset.trip)sum.style.display='none'}});
-f.trip.addEventListener('change',function(){if(window.HZ&&window.HZ.trip!==f.trip.value)sum.style.display='none'});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-trip]');if(a){opt(f.trip,a.dataset.trip);render()}});
+f.trip.addEventListener('change',render);
 f.addEventListener('submit',function(e){e.preventDefault();var m=document.getElementById('bfm'),b=document.getElementById('bfs');
-var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.source='site';var h=window.HZ;if(h&&sum.style.display==='block'&&d.trip===h.trip){d.room=h.room;d.total=h.total;d.city=h.city;d.people=h.n}
+var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.source='site';sync();var h=window.HZ;if(h&&d.trip===h.trip){d.room=h.room;d.total=h.total;d.city=h.city;d.people=h.n}
 var IU='https://script.google.com/macros/s/AKfycby5qe-ItvV8-zcbdbYXTCbEP5Hpx7cVIyrYFTRnBdze9P7OnAd60Q6PVeljZi7a1eM/exec';if(!IU){m.textContent='نموذج الحجز لسه مش متوصل. كلمنا على واتساب.';return}
 b.disabled=true;m.textContent='جاري الإرسال...';
 fetch(IU,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(){m.innerHTML='<div style="border:1px solid var(--bd);border-radius:16px;padding:16px;color:var(--fg);line-height:1.9"><b style="font-size:18px">وصلنا طلب الحجز</b><br>هنكلمك قريب لتأكيده.<br>الدفع بفودافون كاش على الرقم: <b dir="ltr">01030494082</b></div>';f.reset()}).catch(function(){m.textContent='حصلت مشكلة. جرب تاني أو كلمنا على واتساب.'}).then(function(){b.disabled=false})})})})();
