@@ -207,4 +207,19 @@ b.disabled=true;m.textContent='جاري الإرسال...';
 var wt='حجز جديد من الموقع\nالاسم: '+d.name+'\nالرحلة: '+d.trip+'\nمدينة التحرك: '+(d.city||'')+'\nنوع الغرفة: '+(d.room||'')+'\nعدد الأفراد: '+(d.people||'')+'\nالإجمالي التقديري: '+(d.total||'')+' ج\nرقم الموبايل: '+d.phone;var wl='https://wa.me/201030494082?text='+encodeURIComponent(wt);var wp=window.open(wl,'_blank');
 fetch(IU,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)}).then(function(){m.innerHTML='<div style="border:1px solid var(--bd);border-radius:16px;padding:16px;color:var(--fg);line-height:1.9"><b style="font-size:18px">وصلنا طلب الحجز</b><br>هنكلمك قريب لتأكيده.<br>الدفع بفودافون كاش على الرقم: <b dir="ltr">01030494082</b><br><a href="'+wl+'" target="_blank" rel="noopener" style="color:var(--acc,#f4b860);font-weight:700">كمّل على واتساب</a></div>';f.reset()}).catch(function(){m.textContent='حصلت مشكلة. جرب تاني أو كلمنا على واتساب.'}).then(function(){b.disabled=false})})})})();
 </script>
+<script>
+/* anonymous visit counter: time, phone/pc and traffic source only. No cookies, no IP, no personal data. */
+(function(){try{
+var L=location,ls=window.localStorage,ss=window.sessionStorage;
+if(/^(localhost|127\.)/.test(L.hostname)||ls.getItem('hz_nt')==='1'||/[?&]nt=1/.test(L.search))return;
+if(ss.getItem('hz_v'))return;
+var sid=Math.random().toString(36).slice(2,12);ss.setItem('hz_v',sid);
+var q=new URLSearchParams(L.search),s=(q.get('utm_source')||q.get('src')||'').toLowerCase(),r='';
+try{r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):''}catch(e){}
+if(!s&&r&&r!==L.hostname){s=/google\./.test(r)?'google':/(facebook|fb)\.com|l\.facebook|lm\.facebook/.test(r)?'facebook':/instagram\.com|l\.instagram/.test(r)?'instagram':/(wa\.me|whatsapp)/.test(r)?'whatsapp':/tiktok\./.test(r)?'tiktok':'other'}
+s=/^(google|facebook|instagram|whatsapp|tiktok)$/.test(s)?s:(s==='fb'?'facebook':s==='ig'?'instagram':s==='wa'?'whatsapp':s?'other':'direct');
+var dev=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&innerWidth<900)?'mobile':'desktop';
+fetch('https://script.google.com/macros/s/AKfycby5qe-ItvV8-zcbdbYXTCbEP5Hpx7cVIyrYFTRnBdze9P7OnAd60Q6PVeljZi7a1eM/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type:'visit',device:dev,source:s,page:L.pathname,sid:sid}),keepalive:true});
+}catch(e){}})();
+</script>
 </body></html>

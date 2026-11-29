@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم - Haidy Travel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%234d3533'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fdfcfb' font-family='Arial'>H</text></svg>">
+</head>
+<body>
+
+<!-- ===== Login ===== -->
+<div class="login-wrap" id="login">
+    <div class="login-card">
+        <div class="login-brand" dir="ltr">HAIDY&nbsp;TRAVEL</div>
+        <h1>لوحة التحكم</h1>
+        <p class="muted">من هنا تنشر رحلات جديدة وتعدل الموقع، من غير ما تلمس أي كود.</p>
+
+        <form id="login-form" autocomplete="off">
+            <div>
+                <label for="token-input">توكن GitHub <span class="hint">(بيتخزن في المتصفح ده بس)</span></label>
+                <input id="token-input" type="password" placeholder="github_pat_..." required spellcheck="false" dir="ltr">
+            </div>
+            <button class="btn btn-primary" type="submit" id="login-btn">دخول للوحة التحكم</button>
+            <div class="error" id="login-error" hidden></div>
+        </form>
+
+        <details style="margin-top:18px">
+            <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-soft)">إزاي أجيب التوكن؟ (مرة واحدة بس)</summary>
+            <ol style="font-size:13px;padding-inline-start:18px;line-height:1.9;margin:10px 0 0">
+                <li>افتح <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener">github.com/settings/tokens</a> واعمل تسجيل دخول بحساب الموقع.</li>
+                <li>دوس <b>Generate new token</b>.</li>
+                <li>في <b>Repository access</b> اختار <b>Only select repositories</b> واختار <code dir="ltr">haidytravel.github.io</code>.</li>
+                <li>في <b>Permissions</b> اختار <b>Contents</b> وخليها <b>Read and write</b>.</li>
+                <li>دوس <b>Generate token</b> وانسخ التوكن وحطه هنا. مش هتقدر تشوفه تاني بعد ما تقفل الصفحة.</li>
+            </ol>
+        </details>
+    </div>
+</div>
+
+<!-- ===== App ===== -->
+<div id="app" hidden>
+    <header class="topbar">
+        <span class="topbar-brand" dir="ltr">HAIDY&nbsp;TRAVEL</span>
+        <span class="topbar-sep"></span>
+        <span class="topbar-title">لوحة التحكم</span>
+        <span class="chip" id="conn-chip"><span class="dot"></span><span id="conn-text">متصل</span></span>
+        <span class="topbar-spacer"></span>
+        <a class="btn btn-sm" href="../" target="_blank" rel="noopener" id="view-site-btn">فتح الموقع ↗</a>
+        <button class="btn btn-sm btn-primary" id="publish-btn" disabled>نشر التغييرات</button>
+        <button class="btn btn-sm btn-ghost" id="logout-btn" title="خروج">خروج</button>
+    </header>
+
+    <div class="shell">
+        <nav class="sidenav" id="sidenav">
+            <button class="nav-item active" data-tab="overview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+                نظرة عامة
+            </button>
+            <button class="nav-item" data-tab="trips">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>
+                الرحلات
+            </button>
+            <button class="nav-item" data-tab="stats">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                الإحصائيات
+            </button>
+            <button class="nav-item" data-tab="settings">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+                إعدادات الموقع
+            </button>
+            <button class="nav-item" data-tab="help">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+                دليل الاستخدام
+            </button>
+        </nav>
+        <main id="main"></main>
+    </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toasts"></div>
+<div id="overlay" hidden><div class="overlay-box"><div class="spinner"></div><span id="overlay-text">جاري التحميل...</span></div></div>
+
+<script src="panel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
