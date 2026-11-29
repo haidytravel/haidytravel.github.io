@@ -139,7 +139,7 @@ Promise.all([fetch(B+'data/site.json').then(r=>r.json()),fetch(B+'data/trips.jso
 var site=a[0],data=a[1],trips=(data.trips||[]).filter(t=>t.status!=='paused');
 function wa(txt){return 'https://wa.me/'+site.phoneIntl+'?text='+encodeURIComponent(txt)}
 ['navwa','finwa','fab'].forEach(i=>$(i).href=wa('أهلاً، عندي استفسار عن رحلات Haidy Travel'));$('herowa').href='#book';
-$('hsub').textContent=site.heroSub;$('num').textContent=site.phoneDisplay;$('grp').href=site.groupLink;
+$('hsub').textContent=String(site.heroSub||'').replace(/والحجز ضغطة واحدة على واتساب/,'والحجز من الفورم في دقيقة');$('num').textContent=site.phoneDisplay;$('grp').href=site.groupLink;
 $('hbg').style.backgroundImage='url('+B+site.heroImage+')';
 var feat=trips.filter(t=>t.featured)[0]||trips[0];
 // next trip
