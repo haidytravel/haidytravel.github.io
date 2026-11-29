@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haidy Travel - رحلات يومية وليلة بأقل الأسعار</title>
+<meta name="description" content="رحلات يومية وليلة من القاهرة واسكندرية والمنصورة، والحجز ضغطة واحدة على واتساب.">
+<meta property="og:title" content="Haidy Travel - استمتع بأفضل الرحلات بأقل الأسعار">
+<meta property="og:description" content="رحلات يومية وليلة من القاهرة واسكندرية والمنصورة، والحجز ضغطة واحدة على واتساب.">
+<meta property="og:image" content="https://haidytravel.github.io/photos/ps-gull.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://haidytravel.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%234d3533'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23fdfcfb' font-family='Arial'>H</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+
+<!-- Google Analytics 4 - the measurement ID lives in data/site.json (gaId) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+gtag('js', new Date());
+(function () {
+    fetch('data/site.json', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (site) {
+            if (!site || !site.gaId) return;
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(site.gaId);
+            document.head.appendChild(s);
+            gtag('config', site.gaId);
+        })
+        .catch(function () {});
+})();
+</script>
+</head>
+<body>
+<div class="wrap">
+
+    <div class="ht-hero" id="ht-hero">
+        <span class="ht-brand ht-anim" dir="ltr">HAIDY&nbsp;TRAVEL</span>
+        <h1 class="ht-hero-title ht-anim" style="animation-delay: 0.1s" id="hero-title">استمتع بأفضل الرحلات بأقل الأسعار</h1>
+        <p class="ht-hero-sub ht-anim" style="animation-delay: 0.2s" id="hero-sub">رحلات يومية وليلة من القاهرة واسكندرية والمنصورة، والحجز ضغطة واحدة على واتساب.</p>
+        <div class="ht-hero-cta ht-anim" style="animation-delay: 0.3s">
+            <a class="ht-btn3d" id="hero-cta" href="#booking">احجز رحلتك</a>
+            <a class="ht-ghost-link" href="#ht-trips">شوف الرحلات</a>
+        </div>
+    </div>
+
+    <div class="ht-countdown ht-anim" style="animation-delay: 0.35s" id="ht-countdown" hidden>
+        <span class="ht-count-label" id="cd-label">فاضل على الرحلة الجاية</span>
+        <span class="ht-count-chip"><bdi id="cd-days">-</bdi> يوم</span>
+        <span class="ht-count-chip"><bdi id="cd-hours">-</bdi> ساعة</span>
+        <span class="ht-count-chip"><bdi id="cd-mins">-</bdi> دقيقة</span>
+    </div>
+
+    <div class="ht-reveal">
+        <div class="ht-stats" id="ht-stats"></div>
+    </div>
+
+    <div class="ht-reveal">
+        <div class="ht-group" id="ht-trips">
+            <h2 class="ht-group-heading">الرحلات الحالية</h2>
+            <div class="ht-trip-grid" id="trip-grid"></div>
+            <p class="ht-caption" id="trips-empty" hidden>مفيش رحلات منشورة دلوقتي. تابعنا على واتساب عشان تعرف أول ما ننزل رحلة جديدة.</p>
+        </div>
+    </div>
+
+    <div class="ht-reveal" id="booking">
+        <div class="ht-group">
+            <h2 class="ht-group-heading">احجز رحلتك</h2>
+            <form class="ht-booking" id="booking-form" novalidate>
+                <div class="ht-field">
+                    <label class="ht-field-label" for="bk-name">الاسم <span class="ht-req">*</span></label>
+                    <input class="ht-input" id="bk-name" name="name" type="text" autocomplete="name" placeholder="اكتب اسمك">
+                    <span class="ht-field-error" id="bk-name-err" hidden>اكتب اسمك عشان نقدر نأكد الحجز.</span>
+                </div>
+                <div class="ht-field">
+                    <label class="ht-field-label" for="bk-phone">رقم الموبايل <span class="ht-req">*</span></label>
+                    <input class="ht-input ht-input-ltr" id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01012345678">
+                    <span class="ht-field-error" id="bk-phone-err" hidden>اكتب رقم موبايل صحيح، مثال: 01012345678.</span>
+                </div>
+                <div class="ht-field">
+                    <label class="ht-field-label" for="bk-trip">الرحلة <span class="ht-req">*</span></label>
+                    <select class="ht-input ht-select" id="bk-trip" name="trip"></select>
+                </div>
+                <div class="ht-field">
+                    <label class="ht-field-label" for="bk-seats">عدد المقاعد <span class="ht-req">*</span></label>
+                    <input class="ht-input" id="bk-seats" name="seats" type="number" min="1" max="60" step="1" value="1" inputmode="numeric">
+                    <span class="ht-field-error" id="bk-seats-err" hidden>عدد المقاعد لازم يكون 1 على الأقل.</span>
+                </div>
+                <div class="ht-field">
+                    <label class="ht-field-label" for="bk-notes">ملاحظات <span class="ht-optional">(اختياري)</span></label>
+                    <textarea class="ht-input" id="bk-notes" name="notes" rows="3" placeholder="أي تفاصيل تانية: مدينة التحرك، نوع الغرفة، خصم جروب..."></textarea>
+                </div>
+                <button class="ht-btn3d ht-booking-submit" type="submit">ابعت الحجز على واتساب</button>
+                <p class="ht-caption ht-booking-caption">دوس الزرار وهيتفتح واتساب برسالة جاهزة فيها تفاصيل حجزك، دوس إرسال بس وهنأكدلك الحجز.</p>
+                <p class="ht-booking-done" id="bk-done" hidden>اتفتح واتساب برسالة الحجز ✅ لو ما اتفتحش عندك، <a id="bk-done-link" href="https://wa.me/201030494082" target="_blank" rel="noopener noreferrer">دوس هنا</a>.</p>
+            </form>
+        </div>
+    </div>
+
+    <div id="trip-detail"></div>
+
+    <div class="ht-reveal" id="reviews-section">
+        <div class="ht-group">
+            <h2 class="ht-group-heading">آراء المسافرين</h2>
+            <div class="ht-reviews" id="ht-reviews"></div>
+        </div>
+    </div>
+
+    <div class="ht-reveal">
+        <div class="ht-group">
+            <h2 class="ht-group-heading">ازاي تحجز في 3 خطوات</h2>
+            <ol class="ht-numlist">
+                <li>اختار رحلتك من الرحلات الحالية فوق ودوس "احجز رحلتك".</li>
+                <li>املأ فورم الحجز: الاسم ورقم الموبايل وعدد المقاعد.</li>
+                <li>دوس "ابعت الحجز على واتساب"، هيتفتح شات معانا برسالة جاهزة فيها كل التفاصيل، ابعتها وهنأكدلك الحجز.</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="ht-reveal" id="faq-section">
+        <div class="ht-group">
+            <div class="ht-group-label">أسئلة شائعة</div>
+            <div class="ht-rows" id="ht-faq"></div>
+        </div>
+    </div>
+
+    <div class="ht-reveal">
+        <div class="ht-final">
+            <span class="ht-final-title">جاهز تحجز؟</span>
+            <span class="ht-final-sub">ابعتلنا على واتساب <bdi id="final-phone">01030494082</bdi> وهنظبطلك كل حاجة.</span>
+            <a class="ht-btn3d" id="final-cta" href="https://wa.me/201030494082" target="_blank" rel="noopener noreferrer">كلمنا على واتساب</a>
+            <a class="ht-textlink" id="group-link" href="https://chat.whatsapp.com/Fs1ZfiKoRcb224cXs0ey6A" target="_blank" rel="noopener noreferrer">أو ادخل جروب الواتساب على طول</a>
+        </div>
+    </div>
+
+    <div class="ht-reveal">
+        <footer class="ht-footer">
+            <span class="ht-footer-brand" dir="ltr" id="footer-brand">HAIDY TRAVEL</span>
+            <span class="ht-footer-line"><span dir="ltr">© <span id="footer-year">2026</span> Haidy Travel</span> - جميع الحقوق محفوظة</span>
+            <span class="ht-footer-line">للحجز والاستفسار واتساب: <bdi id="footer-phone">01030494082</bdi></span>
+        </footer>
+    </div>
+
+</div>
+
+<a class="ht-wa-float" id="wa-float" href="https://wa.me/201030494082" target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<noscript><p style="text-align:center;padding:16px">لو الصفحة مش ظاهرة كاملة، فعّل الجافاسكريبت في المتصفح أو كلمنا على واتساب 01030494082.</p></noscript>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
