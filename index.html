@@ -138,6 +138,7 @@ html{scroll-padding-top:70px}
 .fab.hid{opacity:0;transform:translateY(24px);pointer-events:none}
 @media(max-width:860px){.fab{min-width:54px;padding:0 14px}.sc h3{font-size:23px}.sc .pb{font-size:26px}}
 @media(max-width:860px){.hero h1.sw{font-size:38px}.hero .in{padding-left:20px!important;padding-right:20px!important}}.hero h1.sw em{font-size:.66em;display:inline-block;margin-top:6px}.sc .pb{white-space:nowrap;font-size:24px!important}
+.sc{background:linear-gradient(0deg,rgba(7,10,20,.94) 8%,rgba(7,10,20,.25) 58%,rgba(7,10,20,.55)),var(--ph,none) center/cover,var(--g)}.sc .tg2{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.sc .bd2{background:rgba(255,122,89,.9);color:#1a1204;font-weight:800;border-color:transparent}.sc .st{backdrop-filter:blur(6px)}
 @media(prefers-reduced-motion:reduce){.hero .in>div:first-child>*{animation:none}.wsh .pn{animation:none}.fab,.fab span{transition:none}}
 </style>
 <!-- Google Analytics 4 - the measurement ID lives in data/site.json (gaId) -->
@@ -243,7 +244,7 @@ if(h1&&hs){h1.classList.add('sw');hs.classList.add('swp');
 /* story cards */
 var G=['linear-gradient(160deg,#1c2a52,#0b1024 70%)','linear-gradient(160deg,#4a2a1c,#0b1024 70%)','linear-gradient(160deg,#173d3a,#0b1024 70%)'];
 var tg=$('tg');tg.className='story';tg.classList.remove('sg','go');
-tg.innerHTML=list.map(function(t,i){return '<article class="sc" style="--g:'+G[i%G.length]+'"><div class="top"><span class="st">'+(t.status==='soon'?'قريبا':'متاحة دلوقتي')+'</span><span class="pb">'+esc(t.priceLabel)+'</span></div><div><h3>'+esc(t.title)+'</h3><p>'+esc(t.dates)+' · '+esc(t.summary)+'</p><div class="acts"><a class="btn" href="#book" data-trip="'+esc(t.title)+'">احجز مكانك</a><a class="btn g" href="'+link(t,'')+'" data-wa="'+i+'">واتساب</a></div></div></article>'}).join('');
+tg.innerHTML=list.map(function(t,i){return '<article class="sc" role="img" aria-label="'+esc(t.photoAlt||t.title)+'" style="--g:'+G[i%G.length]+';--ph:url('+esc(t.photo||'')+')"><div class="top"><span class="tg2"><span class="st">'+(t.status==='soon'?'قريبا':'متاحة دلوقتي')+'</span>'+(t.badge?'<span class="st bd2">'+esc(t.badge)+'</span>':'')+'</span><span class="pb">'+esc(t.priceLabel)+'</span></div><div><h3>'+esc(t.title)+'</h3><p>'+esc(t.dates)+' · '+esc(t.summary)+'</p><div class="acts"><a class="btn" href="#book" data-trip="'+esc(t.title)+'">احجز مكانك</a><a class="btn g" href="'+link(t,'')+'" data-wa="'+i+'">واتساب</a></div></div></article>'}).join('');
 tg.addEventListener('click',function(e){var a=e.target.closest('[data-wa]');if(a){e.preventDefault();go(list[+a.dataset.wa])}else if(e.target.closest('[data-trip]'))vib()});
 if(list.length>1){var bar=document.createElement('div');bar.className='stbar';bar.innerHTML=list.map(function(){return '<i><b></b></i>'}).join('');tg.parentNode.insertBefore(bar,tg);
  var segs=bar.querySelectorAll('b');function pg(){var cs=tg.children,w=cs[0].offsetWidth+16,max=tg.scrollWidth-tg.clientWidth;var pos=max>0?Math.abs(tg.scrollLeft)/max*(cs.length-1):0;[].forEach.call(segs,function(b,i){b.style.transform='scaleX('+Math.max(0,Math.min(1,1-Math.abs(pos-i)))+')'})}
