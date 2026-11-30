@@ -108,6 +108,37 @@ html{scroll-padding-top:70px}
 #program .prog li{padding:20px 22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sg>*,.rv{opacity:1!important;transform:none!important;transition:none!important}.prog li{opacity:1}.hero .bg{animation:none}#sprog{display:none}}
+/* v3: story cards, dynamic hero, whatsapp chips */
+.hero{min-height:100svh}
+.hero h1.sw{transition:opacity .45s,transform .45s}.hero .swp{transition:opacity .45s,transform .45s}
+.hero .swo{opacity:0;transform:translateY(14px)}
+.hero .kick{display:inline-block;font-size:14px;color:var(--ac);letter-spacing:.04em;margin-bottom:-6px}
+@keyframes hin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero .in>div:first-child>*{animation:hin .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .in>div:first-child>*:nth-child(2){animation-delay:.1s}.hero .in>div:first-child>*:nth-child(3){animation-delay:.2s}.hero .in>div:first-child>*:nth-child(4){animation-delay:.3s}.hero .in>div:first-child>*:nth-child(5){animation-delay:.4s}
+.stbar{display:flex;gap:6px;margin:0 0 14px}.stbar i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}.stbar i b{position:absolute;inset:0;background:var(--ac);transform-origin:right;transform:scaleX(0)}
+.story{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.story::-webkit-scrollbar{display:none}
+.sc{flex:0 0 min(86vw,360px);aspect-ratio:4/5;scroll-snap-align:center;border-radius:26px;border:1px solid var(--bd);padding:22px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:var(--g)}
+.sc:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(244,184,96,.35),transparent 65%);top:-80px;left:-60px;pointer-events:none}
+.sc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative}
+.sc .st{font-size:13px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--bd)}
+.sc .pb{font-size:30px;font-weight:900;color:#1a1204;background:var(--ac);padding:6px 18px;border-radius:16px;line-height:1.3}
+.sc h3{font-size:26px;margin-bottom:8px;position:relative}.sc p{color:#cfd5e6;font-size:15px;position:relative}
+.sc .acts{display:flex;gap:10px;margin-top:16px;position:relative;flex-wrap:wrap}.sc .acts a{flex:1;justify-content:center;min-height:48px;text-align:center}
+.wsh{position:fixed;inset:0;z-index:120;display:none}.wsh.on{display:block}
+.wsh .bk{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.wsh .pn{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:auto;background:#0f1428;border:1px solid var(--bd);border-radius:26px 26px 0 0;padding:24px 22px calc(26px + env(safe-area-inset-bottom));animation:hin .35s both}
+.wsh h4{font-size:20px;margin-bottom:6px}.wsh p{color:var(--mut);font-size:14.5px;margin-bottom:16px}
+.wsh .ch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.wsh .ch a{min-height:52px;display:grid;place-items:center;border-radius:16px;border:1px solid var(--bd);background:var(--card);font-weight:800;font-size:16px}
+.wsh .ch a:active{background:var(--ac);color:#1a1204}
+.wsh .x{position:absolute;top:12px;left:14px;width:40px;height:40px;border:0;background:none;color:var(--fg);font-size:26px;cursor:pointer}
+.fab{width:auto;min-width:62px;padding:0 18px;gap:10px;grid-auto-flow:column;transition:transform .4s,opacity .4s,padding .3s}
+.fab span{color:#fff;font-weight:800;font-size:16px;white-space:nowrap;max-width:140px;overflow:hidden;transition:max-width .3s,opacity .3s}
+.fab.fast{padding:0}.fab.fast span{max-width:0;opacity:0}
+.fab.hid{opacity:0;transform:translateY(24px);pointer-events:none}
+@media(max-width:860px){.fab{min-width:54px;padding:0 14px}.sc h3{font-size:23px}.sc .pb{font-size:26px}}
+@media(max-width:860px){.hero h1.sw{font-size:38px}.hero .in{padding-left:20px!important;padding-right:20px!important}}.hero h1.sw em{font-size:.66em;display:inline-block;margin-top:6px}.sc .pb{white-space:nowrap;font-size:24px!important}
+@media(prefers-reduced-motion:reduce){.hero .in>div:first-child>*{animation:none}.wsh .pn{animation:none}.fab,.fab span{transition:none}}
 </style>
 <!-- Google Analytics 4 - the measurement ID lives in data/site.json (gaId) -->
 <script>
@@ -175,6 +206,52 @@ gtag('js', new Date());
 <section class="cta2" id="cta2"><div class="wrap rv"><h2>عندك سؤال؟</h2><p style="color:var(--mut);font-size:18px">للاستفسارات بس، كلمنا على واتساب. الحجز من الفورم فوق.</p><div class="num" id="num"></div><div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn" id="finwa" href="#">اسأل على واتساب</a><a class="btn g" id="grp" href="#">انضم لجروب الرحلات</a></div></div></section>
 <footer id="ft"></footer>
 <script>
+/* v3: story cards, dynamic hero, whatsapp city chips. Data comes from data/trips.json only. */
+window.hzNew=function(site,all,wa){
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+var list=all.filter(function(t){return t.status==='active'||t.status==='available'||t.status==='soon'});
+var cities=(site.cities&&site.cities.length)?site.cities:[];
+var TAG=' (من الموقع)';
+function msg(t,city){var base=t?('عايز أحجز رحلة '+t.title+(t.startAt&&t.dates?' '+t.dates:'')):(site.inquiryMsg||'أهلاً، عندي استفسار عن رحلات Haidy Travel');return base+(city?'، من '+city:'')+TAG}
+function link(t,city){return 'https://wa.me/'+site.phoneIntl+'?text='+encodeURIComponent(msg(t,city))}
+function vib(){try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}}
+/* sheet */
+var sh=document.createElement('div');sh.className='wsh';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.innerHTML='<div class="bk"></div><div class="pn"><button class="x" aria-label="close">&times;</button><h4>تتحرك من أنهي مدينة؟</h4><p id="wsp"></p><div class="ch" id="wsc"></div></div>';document.body.appendChild(sh);
+function open(t){vib();$('wsp').textContent=t?t.title+(t.startAt&&t.dates?' · '+t.dates:''):'اختار مدينتك وهنفتحلك واتساب برسالة جاهزة';
+ $('wsc').innerHTML=cities.map(function(c){return '<a href="'+link(t,c)+'" target="_blank" rel="noopener">'+esc(c)+'</a>'}).join('');
+ sh.classList.add('on');var f=$('wsc').querySelector('a');f&&f.focus()}
+function close(){sh.classList.remove('on')}
+sh.querySelector('.bk').onclick=close;sh.querySelector('.x').onclick=close;document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+$('wsc').addEventListener('click',function(e){if(e.target.closest('a'))setTimeout(close,300)});
+function go(t){if(cities.length)open(t);else{window.open(link(t,''),'_blank')}}
+/* float button */
+var fab=$('fab');if(fab){if(!fab.querySelector('span'))fab.insertAdjacentHTML('beforeend','<span>كلمنا واتساب</span>');
+ fab.classList.add('hid');fab.addEventListener('click',function(e){e.preventDefault();go(null)});
+ var ly=window.scrollY,lt=Date.now(),to;window.addEventListener('scroll',function(){var y=scrollY,n=Date.now(),v=Math.abs(y-ly)/Math.max(1,n-lt);ly=y;lt=n;
+  if(y>40)fab.classList.remove('hid');else fab.classList.add('hid');
+  if(v>1.2)fab.classList.add('fast');clearTimeout(to);to=setTimeout(function(){fab.classList.remove('fast')},450)},{passive:true})}
+if(!list.length)return;
+/* hero from the real trips */
+var h1=document.querySelector('.hero h1'),hs=$('hsub'),hw=$('herowa');
+if(h1&&hs){h1.classList.add('sw');hs.classList.add('swp');
+ function setHero(i){var t=list[i];h1.innerHTML=esc(t.title)+'<br><em>'+esc(t.dates)+'</em>';hs.textContent=t.summary+'، '+t.priceLabel+'.';hw.textContent='احجز على واتساب';hw.onclick=function(e){e.preventDefault();go(t)};hw.href=link(t,'')}
+ setHero(0);hw.nextElementSibling&&(hw.nextElementSibling.textContent='شوف الرحلات');
+ if(list.length>1&&!rm){var k=0,stop=false,tm=setInterval(function(){if(stop)return clearInterval(tm);h1.classList.add('swo');hs.classList.add('swo');setTimeout(function(){k=(k+1)%list.length;setHero(k);h1.classList.remove('swo');hs.classList.remove('swo')},450)},6000);
+  ['pointerdown','touchstart','wheel'].forEach(function(ev){document.querySelector('.hero').addEventListener(ev,function(){stop=true},{passive:true,once:true})})}}
+/* story cards */
+var G=['linear-gradient(160deg,#1c2a52,#0b1024 70%)','linear-gradient(160deg,#4a2a1c,#0b1024 70%)','linear-gradient(160deg,#173d3a,#0b1024 70%)'];
+var tg=$('tg');tg.className='story';tg.classList.remove('sg','go');
+tg.innerHTML=list.map(function(t,i){return '<article class="sc" style="--g:'+G[i%G.length]+'"><div class="top"><span class="st">'+(t.status==='soon'?'قريبا':'متاحة دلوقتي')+'</span><span class="pb">'+esc(t.priceLabel)+'</span></div><div><h3>'+esc(t.title)+'</h3><p>'+esc(t.dates)+' · '+esc(t.summary)+'</p><div class="acts"><a class="btn" href="#book" data-trip="'+esc(t.title)+'">احجز مكانك</a><a class="btn g" href="'+link(t,'')+'" data-wa="'+i+'">واتساب</a></div></div></article>'}).join('');
+tg.addEventListener('click',function(e){var a=e.target.closest('[data-wa]');if(a){e.preventDefault();go(list[+a.dataset.wa])}else if(e.target.closest('[data-trip]'))vib()});
+if(list.length>1){var bar=document.createElement('div');bar.className='stbar';bar.innerHTML=list.map(function(){return '<i><b></b></i>'}).join('');tg.parentNode.insertBefore(bar,tg);
+ var segs=bar.querySelectorAll('b');function pg(){var cs=tg.children,w=cs[0].offsetWidth+16,max=tg.scrollWidth-tg.clientWidth;var pos=max>0?Math.abs(tg.scrollLeft)/max*(cs.length-1):0;[].forEach.call(segs,function(b,i){b.style.transform='scaleX('+Math.max(0,Math.min(1,1-Math.abs(pos-i)))+')'})}
+ tg.addEventListener('scroll',pg,{passive:true});pg()}
+else{}
+};
+</script>
+<script>
 (function(){
 var $=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -195,6 +272,7 @@ if(nxt){$('nxt').textContent=nxt.title;$('nxp').innerHTML='<small>من </small>'
 $('tg').innerHTML=trips.map(function(t){
  var seats='';if(+t.seatsTotal>0&&t.seatsLeft!==''&&t.seatsLeft!=null&&!isNaN(+t.seatsLeft)){var p=Math.round((t.seatsTotal-t.seatsLeft)/t.seatsTotal*100);seats='<div class="seats on"><div class="row" style="font-size:14px"><span>باقي <b style="color:var(--ac2)">'+t.seatsLeft+'</b> مقاعد من '+t.seatsTotal+'</span></div><div class="bar"><b style="width:'+p+'%"></b></div></div>'}
  return '<div class="card trip"><div class="im" style="background-image:url('+B+esc(t.photo)+')" role="img" aria-label="'+esc(t.photoAlt)+'"><span class="tag">'+esc(t.badge)+'</span></div><div class="bd"><div class="row"><h3 style="font-size:25px">'+esc(t.title)+'</h3><span class="price"><small>من </small>'+t.priceFrom+'<small> ج</small></span></div><p>'+esc(t.dates)+' · '+esc(t.summary)+'</p><p>'+esc(t.description)+'</p>'+seats+'<div style="margin-top:auto;padding-top:8px"><a class="btn" style="padding:12px 24px;font-size:15px" href="#book" data-trip="'+esc(t.title)+'">احجز مكانك</a></div></div></div>'}).join('');
+if(window.hzNew)hzNew(site,trips,wa);
 // calculator from real price table
 var pt=feat.priceTable||{columns:[],rows:[]};
 function num(s){var m=String(s).match(/\d+/);return m?+m[0]:null}
