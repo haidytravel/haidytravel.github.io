@@ -60,6 +60,10 @@
       "visible": true
     },
     {
+      "id": "tdet",
+      "visible": true
+    },
+    {
       "id": "calc",
       "visible": true
     },
