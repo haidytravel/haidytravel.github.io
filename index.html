@@ -349,8 +349,9 @@ var ts=(a[1].trips||[]).filter(function(t){return t.status!=='paused'});
 document.getElementById('bft').innerHTML=ts.map(function(t){return '<option>'+t.title+'</option>'}).join('');
 var cs2=(SITE.cities&&SITE.cities.length)?SITE.cities:['القاهرة','إسكندرية','المنصورة'];var citySel=f.querySelector('select[name=city]');if(citySel&&!citySel.options.length)citySel.innerHTML=cs2.map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
 var sum=document.getElementById('bsum');
+var _cs='';function setCities(){var t=ts.filter(function(x){return x.title===f.trip.value})[0];var cl=(t&&t.cities&&t.cities.length)?t.cities:cs2;var sig=cl.join('|');if(sig===_cs||!citySel)return;_cs=sig;var cur=citySel.value;citySel.innerHTML=cl.map(function(c){return '<option>'+esc(c)+'</option>'}).join('');for(var i=0;i<citySel.options.length;i++)if(citySel.options[i].text===cur)citySel.selectedIndex=i}
 function opt(sel,txt){for(var i=0;i<sel.options.length;i++)if(sel.options[i].text.replace(/[أإآ]/g,'ا')===String(txt).replace(/[أإآ]/g,'ا')){sel.selectedIndex=i;return true}return false}
-function render(){var h=window.HZ;if(!h)return;var ok=f.trip.value===h.trip;
+function render(){setCities();var h=window.HZ;if(!h)return;var ok=f.trip.value===h.trip;
 if(!ok){sum.style.display='none';return}
 sum.style.display='block';sum.innerHTML='ملخص حجزك: <b>'+h.trip+'</b><br>التحرك من '+h.city+' · '+h.room+' · '+h.n+' أفراد<br>الإجمالي التقديري: <b>'+h.total.toLocaleString('en-US')+' ج</b>'}
 function sync(){if(window.HZ_sync){var n=parseInt(f.people.value,10);window.HZ_sync(f.city.options[f.city.selectedIndex].text,n>=1?n:0)}render()}
